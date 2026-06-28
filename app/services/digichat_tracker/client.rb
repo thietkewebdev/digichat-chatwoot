@@ -46,6 +46,27 @@ module DigichatTracker
       get("/api/chatwoot/visitor/#{visitor_id}/link", query: { site_id: resolved_site_id(site_id) })
     end
 
+    def set_favorite(visitor_id, site_id:, favorite: true)
+      patch(
+        "/api/visitors/#{visitor_id}/favorite",
+        body: { site_id: resolved_site_id(site_id), favorite: favorite }
+      )
+    end
+
+    def set_tags(visitor_id, site_id:, tags:)
+      patch(
+        "/api/visitors/#{visitor_id}/tags",
+        body: { site_id: resolved_site_id(site_id), tags: tags }
+      )
+    end
+
+    def set_notes(visitor_id, site_id:, notes:)
+      patch(
+        "/api/visitors/#{visitor_id}/notes",
+        body: { site_id: resolved_site_id(site_id), notes: notes }
+      )
+    end
+
     private
 
     def base_url
@@ -78,6 +99,21 @@ module DigichatTracker
         "#{base_url}#{path}",
         headers: { 'Authorization' => "Bearer #{api_key}", 'Accept' => 'application/json' },
         query: merged_query,
+        timeout: 15
+      )
+
+      parse_response(response)
+    end
+
+    def patch(path, body: {})
+      response = HTTParty.patch(
+        "#{base_url}#{path}",
+        headers: {
+          'Authorization' => "Bearer #{api_key}",
+          'Accept' => 'application/json',
+          'Content-Type' => 'application/json'
+        },
+        body: body.to_json,
         timeout: 15
       )
 

@@ -110,6 +110,26 @@ export function useLiveVisitors() {
     fetchOnline({ silent: true });
   });
 
+  const updateVisitorInList = updatedVisitor => {
+    if (!updatedVisitor?.visitor_id) return;
+
+    const index = visitors.value.findIndex(
+      item =>
+        item.visitor_id === updatedVisitor.visitor_id &&
+        item.site_id === updatedVisitor.site_id
+    );
+    if (index === -1) return;
+
+    visitors.value[index] = { ...visitors.value[index], ...updatedVisitor };
+
+    if (
+      selectedVisitor.value?.visitor_id === updatedVisitor.visitor_id &&
+      selectedVisitor.value?.site_id === updatedVisitor.site_id
+    ) {
+      selectedVisitor.value = { ...selectedVisitor.value, ...updatedVisitor };
+    }
+  };
+
   return {
     visitors,
     stats,
@@ -125,5 +145,6 @@ export function useLiveVisitors() {
     fetchOnline,
     loadVisitorDetails,
     closeVisitorPanel,
+    updateVisitorInList,
   };
 }

@@ -140,6 +140,9 @@ Rails.application.routes.draw do
               get :timeline
               get :summary
               get :chatwoot_link
+              patch :favorite
+              patch :tags
+              patch :notes
             end
           end
           namespace :channels do

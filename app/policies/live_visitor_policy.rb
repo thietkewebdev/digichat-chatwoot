@@ -26,4 +26,16 @@ class LiveVisitorPolicy < ApplicationPolicy
   def chatwoot_link?
     true
   end
+
+  def favorite?
+    true
+  end
+
+  def tags?
+    true
+  end
+
+  def notes?
+    true
+  end
 end

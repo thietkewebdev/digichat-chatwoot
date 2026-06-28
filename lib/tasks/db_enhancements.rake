@@ -29,3 +29,11 @@ db_namespace = namespace :db do
     end
   end
 end
+
+Rake::Task['db:chatwoot_prepare'].enhance do
+  if ActiveRecord::Base.connection.table_exists?('dashboard_apps')
+    DigichatTracker::DashboardAppProvisioner.ensure_all!
+  end
+rescue StandardError => e
+  puts "DigiChat dashboard app provisioning skipped: #{e.message}"
+end

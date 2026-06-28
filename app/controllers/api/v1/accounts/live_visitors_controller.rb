@@ -32,6 +32,30 @@ class Api::V1::Accounts::LiveVisitorsController < Api::V1::Accounts::BaseControl
     render json: tracker_client.chatwoot_link(params[:id], site_id: site_id_param)
   end
 
+  def favorite
+    render json: tracker_client.set_favorite(
+      params[:id],
+      site_id: site_id_param,
+      favorite: ActiveModel::Type::Boolean.new.cast(favorite_param)
+    )
+  end
+
+  def tags
+    render json: tracker_client.set_tags(
+      params[:id],
+      site_id: site_id_param,
+      tags: tag_params
+    )
+  end
+
+  def notes
+    render json: tracker_client.set_notes(
+      params[:id],
+      site_id: site_id_param,
+      notes: params.require(:notes)
+    )
+  end
+
   private
 
   def authorize_live_visitors
@@ -58,6 +82,18 @@ class Api::V1::Accounts::LiveVisitorsController < Api::V1::Accounts::BaseControl
 
   def site_id_param
     params[:site_id].presence
+  end
+
+  def favorite_param
+    return params[:favorite] if params.key?(:favorite)
+
+    params.dig(:live_visitor, :favorite)
+  end
+
+  def tag_params
+    tags = params[:tags]
+    tags = params.dig(:live_visitor, :tags) if tags.nil?
+    Array(tags).map(&:to_s)
   end
 
   def render_tracker_error(exception)

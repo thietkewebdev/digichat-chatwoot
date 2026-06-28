@@ -973,6 +973,7 @@
       "VISITOR": "Visitor",
       "SCORE": "Score",
       "INTENT": "Intent",
+      "IP": "IP",
       "PAGE": "Trang",
       "SESSION": "Phiên",
       "LOCATION": "Vị trí",
@@ -984,7 +985,26 @@
       "SUMMARY": "Tóm tắt",
       "JOURNEY": "Hành trình",
       "TIMELINE": "Timeline",
-      "OPEN_CONVERSATION": "Mở hội thoại"
+      "OPEN_CONVERSATION": "Mở hội thoại",
+      "OPEN_CONTACT": "Mở liên hệ",
+      "NO_CHATWOOT_LINK": "Visitor chưa liên kết Chatwoot.",
+      "FAVORITE": "Đánh dấu yêu thích",
+      "FAVORITE_SAVED": "Đã cập nhật yêu thích.",
+      "TAGS": "Tags",
+      "NOTES": "Ghi chú",
+      "NOTES_PLACEHOLDER": "Ghi chú nội bộ cho visitor này...",
+      "SAVE_NOTES": "Lưu ghi chú",
+      "NOTES_SAVED": "Đã lưu ghi chú.",
+      "COPY_SUMMARY": "Sao chép",
+      "COPY_SUCCESS": "Đã sao chép tóm tắt.",
+      "COPY_ERROR": "Không sao chép được.",
+      "ACTION_ERROR": "Không thể cập nhật visitor.",
+      "LINK_STATUS": {
+        "NOT_LINKED": "Chưa liên kết Chatwoot",
+        "LINKED": "Đã liên kết Chatwoot",
+        "LINKED_BY_SOURCE_ID": "Liên kết qua widget source_id",
+        "LINKED_BY_REFERER": "Liên kết qua referer"
+      }
     }
   }
 }

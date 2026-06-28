@@ -33,6 +33,18 @@ class LiveVisitorsAPI extends ApiClient {
   getChatwootLink(visitorId, params = {}) {
     return axios.get(`${this.url}/${visitorId}/chatwoot_link`, { params });
   }
+
+  setFavorite(visitorId, params = {}) {
+    return axios.patch(`${this.url}/${visitorId}/favorite`, params);
+  }
+
+  setTags(visitorId, params = {}) {
+    return axios.patch(`${this.url}/${visitorId}/tags`, params);
+  }
+
+  setNotes(visitorId, params = {}) {
+    return axios.patch(`${this.url}/${visitorId}/notes`, params);
+  }
 }
 
 export default new LiveVisitorsAPI();

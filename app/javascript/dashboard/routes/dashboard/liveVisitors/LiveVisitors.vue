@@ -25,6 +25,7 @@ const {
   fetchOnline,
   loadVisitorDetails,
   closeVisitorPanel,
+  updateVisitorInList,
 } = useLiveVisitors();
 
 const searchInput = ref(search.value);
@@ -128,6 +129,7 @@ const handleRefresh = () => {
       :details="visitorDetails"
       :is-loading="isLoadingDetails"
       @close="closeVisitorPanel"
+      @updated="updateVisitorInList"
     />
   </div>
 </template>

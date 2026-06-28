@@ -55,7 +55,7 @@ const locationLabel = visitor => {
             {{ t('LIVE_VISITORS.TABLE.SCORE') }}
           </th>
           <th class="sticky top-0 z-10 px-3 py-2 font-medium bg-n-background border-b border-n-weak">
-            {{ t('LIVE_VISITORS.TABLE.INTENT') }}
+            {{ t('LIVE_VISITORS.TABLE.IP') }}
           </th>
           <th class="sticky top-0 z-10 px-3 py-2 font-medium bg-n-background border-b border-n-weak">
             {{ t('LIVE_VISITORS.TABLE.PAGE') }}
@@ -84,6 +84,7 @@ const locationLabel = visitor => {
           <td class="px-3 py-3 border-b border-n-weak">
             <div class="flex flex-col gap-0.5">
               <span class="font-medium text-n-slate-12">
+                <span v-if="visitor.is_favorite" class="text-n-amber-11">★</span>
                 {{ visitor.country_flag || '👤' }}
                 {{ truncate(visitor.visitor_id, 8) }}
               </span>
@@ -99,8 +100,8 @@ const locationLabel = visitor => {
               {{ visitor.visitor_score ?? 0 }}
             </span>
           </td>
-          <td class="px-3 py-3 border-b border-n-weak text-n-slate-11">
-            {{ truncate(visitor.intent, 32) }}
+          <td class="px-3 py-3 border-b border-n-weak text-n-slate-11 font-mono text-xs">
+            {{ visitor.ip || '—' }}
           </td>
           <td class="px-3 py-3 border-b border-n-weak text-n-slate-11">
             {{ truncate(visitor.current_title || visitor.current_url, 40) }}
