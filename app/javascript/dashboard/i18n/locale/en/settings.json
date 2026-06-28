@@ -323,6 +323,7 @@
     "COMPANIES": "Companies",
     "ALL_COMPANIES": "All Companies",
     "LIVE_VISITORS": "Live Visitors",
+    "DIGICHAT_WIDGET": "DigiChat Widget",
     "CAPTAIN": "Captain",
     "CAPTAIN_ASSISTANTS": "Assistants",
     "CAPTAIN_DOCUMENTS": "Documents",
@@ -1006,5 +1007,21 @@
         "LINKED_BY_REFERER": "Liên kết qua referer"
       }
     }
+  },
+  "DIGICHAT_SETTINGS": {
+    "TITLE": "DigiChat Widget",
+    "DESCRIPTION": "Install the tracker + chat widget on your website and manage allowed domains.",
+    "LOADING": "Loading settings…",
+    "NOT_PROVISIONED": "This account is not linked to DigiChat Tracker yet.",
+    "PROVISION": "Provision DigiChat",
+    "PROVISIONING": "Provisioning…",
+    "ONBOARDING": "Onboarding {percent}% complete",
+    "EMBED_LABEL": "Embed snippet",
+    "COPY_EMBED": "Copy embed code",
+    "DOMAINS_LABEL": "Allowed domains",
+    "DOMAINS_PLACEHOLDER": "example.com, *.example.com",
+    "DOMAINS_HINT": "Leave empty to allow all domains during testing.",
+    "SAVE": "Save domains",
+    "SAVING": "Saving…"
   }
 }

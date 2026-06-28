@@ -145,6 +145,13 @@ Rails.application.routes.draw do
               patch :notes
             end
           end
+          namespace :digichat_tracker do
+            resource :settings, only: [:show, :update] do
+              collection do
+                post :provision
+              end
+            end
+          end
           namespace :channels do
             resource :twilio_channel, only: [:create]
           end

@@ -813,6 +813,12 @@ const menuItems = computed(() => {
           to: accountScopedRoute('settings_applications'),
         },
         {
+          name: 'Settings DigiChat',
+          label: t('SIDEBAR.DIGICHAT_WIDGET'),
+          icon: 'i-lucide-radar',
+          to: accountScopedRoute('settings_digichat'),
+        },
+        {
           name: 'Settings Audit Logs',
           label: t('SIDEBAR.AUDIT_LOGS'),
           icon: 'i-lucide-briefcase',

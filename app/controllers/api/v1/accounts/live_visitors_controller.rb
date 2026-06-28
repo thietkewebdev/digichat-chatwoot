@@ -69,7 +69,7 @@ class Api::V1::Accounts::LiveVisitorsController < Api::V1::Accounts::BaseControl
   end
 
   def tracker_client
-    DigichatTracker::Client.instance
+    DigichatTracker::Client.for_account(Current.account)
   end
 
   def list_params
@@ -77,11 +77,13 @@ class Api::V1::Accounts::LiveVisitorsController < Api::V1::Accounts::BaseControl
       :search, :q, :limit, :offset, :device, :device_type, :browser, :os,
       :country, :city, :intent, :returning, :new, :favorite, :tag,
       :score_min, :score_max, :session_min, :current_page, :page, :site_id
-    ).to_h.compact
+    ).to_h.compact.tap do |query|
+      query[:site_id] ||= Current.account.digichat_config&.tracker_site_id
+    end
   end
 
   def site_id_param
-    params[:site_id].presence
+    params[:site_id].presence || Current.account.digichat_config&.tracker_site_id
   end
 
   def favorite_param

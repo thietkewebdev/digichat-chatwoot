@@ -14,8 +14,16 @@ module DigichatTracker
       @instance ||= new
     end
 
+    def self.for_account(account)
+      new(account: account)
+    end
+
+    def initialize(account: nil)
+      @account = account
+    end
+
     def configured?
-      base_url.present? && api_key.present?
+      base_url.present? && api_key.present? && default_site_id.present?
     end
 
     def online_visitors(params = {})
@@ -78,7 +86,7 @@ module DigichatTracker
     end
 
     def default_site_id
-      ENV.fetch('DIGICHAT_TRACKER_SITE_ID', nil).presence
+      @account&.digichat_config&.tracker_site_id || ENV.fetch('DIGICHAT_TRACKER_SITE_ID', nil).presence
     end
 
     def site_query
