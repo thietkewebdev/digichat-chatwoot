@@ -590,6 +590,13 @@ const menuItems = computed(() => {
       ],
     },
     {
+      name: 'LiveVisitors',
+      label: t('SIDEBAR.LIVE_VISITORS'),
+      icon: 'i-lucide-radar',
+      to: accountScopedRoute('live_visitors_index'),
+      activeOn: ['live_visitors_index'],
+    },
+    {
       name: 'Reports',
       label: t('SIDEBAR.REPORTS'),
       icon: 'i-lucide-chart-spline',

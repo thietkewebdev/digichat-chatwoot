@@ -322,6 +322,7 @@
     "ACTIVE": "Active",
     "COMPANIES": "Companies",
     "ALL_COMPANIES": "All Companies",
+    "LIVE_VISITORS": "Live Visitors",
     "CAPTAIN": "Captain",
     "CAPTAIN_ASSISTANTS": "Assistants",
     "CAPTAIN_DOCUMENTS": "Documents",
@@ -951,5 +952,9 @@
       "CONFIRM_BUTTON_LABEL": "Delete",
       "CANCEL_BUTTON_LABEL": "Cancel"
     }
+  },
+  "LIVE_VISITORS": {
+    "TITLE": "Live Visitors",
+    "DESCRIPTION": "Theo dõi khách đang truy cập website theo thời gian thực."
   }
 }
