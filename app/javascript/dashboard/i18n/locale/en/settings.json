@@ -955,6 +955,36 @@
   },
   "LIVE_VISITORS": {
     "TITLE": "Live Visitors",
-    "DESCRIPTION": "Theo dõi khách đang truy cập website theo thời gian thực."
+    "DESCRIPTION": "Theo dõi khách đang truy cập website theo thời gian thực.",
+    "REFRESH": "Làm mới",
+    "RETRY": "Thử lại",
+    "SEARCH_PLACEHOLDER": "Tìm visitor, trang, nguồn...",
+    "SHOWING": "Hiển thị {count} / {total} khách online",
+    "EMPTY": "Không có khách online.",
+    "CONFIG_HINT": "Kiểm tra DIGICHAT_TRACKER_BASE_URL và DIGICHAT_TRACKER_API_KEY trên server.",
+    "STATS": {
+      "ONLINE": "Online",
+      "TODAY": "Hôm nay",
+      "PAGEVIEWS": "Pageviews",
+      "AVG_SESSION": "TB phiên",
+      "BOUNCE": "Bounce"
+    },
+    "TABLE": {
+      "VISITOR": "Visitor",
+      "SCORE": "Score",
+      "INTENT": "Intent",
+      "PAGE": "Trang",
+      "SESSION": "Phiên",
+      "LOCATION": "Vị trí",
+      "SOURCE": "Nguồn"
+    },
+    "PANEL": {
+      "TITLE": "Visitor Intelligence",
+      "CLOSE": "Đóng",
+      "SUMMARY": "Tóm tắt",
+      "JOURNEY": "Hành trình",
+      "TIMELINE": "Timeline",
+      "OPEN_CONVERSATION": "Mở hội thoại"
+    }
   }
 }
