@@ -86,8 +86,9 @@ RUN if [ "$RAILS_ENV" = "production" ]; then \
   && rm -rf spec node_modules tmp/cache; \
   fi
 
-# Generate .git_sha file with current commit hash
-RUN git rev-parse HEAD > /app/.git_sha
+# Generate .git_sha file (GIT_SHA build-arg is set by CI; fallback for local builds)
+ARG GIT_SHA=
+RUN if [ -n "$GIT_SHA" ]; then echo "$GIT_SHA" > /app/.git_sha; else git rev-parse HEAD > /app/.git_sha; fi
 
 # Remove unnecessary files
 RUN rm -rf /gems/ruby/3.4.0/cache/*.gem \
