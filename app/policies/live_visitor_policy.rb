@@ -38,4 +38,8 @@ class LiveVisitorPolicy < ApplicationPolicy
   def notes?
     true
   end
+
+  def send_to_chatwoot?
+    true
+  end
 end

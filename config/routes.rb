@@ -143,6 +143,7 @@ Rails.application.routes.draw do
               patch :favorite
               patch :tags
               patch :notes
+              post :send_to_chatwoot
             end
           end
           namespace :digichat_tracker do

@@ -1,8 +1,8 @@
-import { ref, computed, onMounted, onUnmounted, watch } from 'vue';
-import { useIntervalFn } from '@vueuse/core';
+import { ref, onMounted, onUnmounted, watch } from 'vue';
+import { useIntervalFn, useDocumentVisibility } from '@vueuse/core';
 import LiveVisitorsAPI from 'dashboard/api/liveVisitors';
 
-const POLL_INTERVAL_MS = 8000;
+const POLL_INTERVAL_MS = 5000;
 
 export function useLiveVisitors() {
   const visitors = ref([]);
@@ -15,8 +15,6 @@ export function useLiveVisitors() {
   const selectedVisitor = ref(null);
   const visitorDetails = ref(null);
   const isLoadingDetails = ref(false);
-
-  const hasVisitors = computed(() => visitors.value.length > 0);
 
   const fetchOnline = async ({ silent = false } = {}) => {
     if (!silent) isLoading.value = true;
@@ -87,6 +85,10 @@ export function useLiveVisitors() {
     }
   };
 
+  const reloadSelectedVisitor = () => {
+    if (selectedVisitor.value) loadVisitorDetails(selectedVisitor.value);
+  };
+
   const closeVisitorPanel = () => {
     selectedVisitor.value = null;
     visitorDetails.value = null;
@@ -96,6 +98,8 @@ export function useLiveVisitors() {
     () => fetchOnline({ silent: true }),
     POLL_INTERVAL_MS
   );
+
+  const visibility = useDocumentVisibility();
 
   onMounted(() => {
     fetchOnline();
@@ -108,6 +112,15 @@ export function useLiveVisitors() {
 
   watch(search, () => {
     fetchOnline({ silent: true });
+  });
+
+  watch(visibility, state => {
+    if (state === 'visible') {
+      fetchOnline({ silent: true });
+      resume();
+    } else {
+      pause();
+    }
   });
 
   const updateVisitorInList = updatedVisitor => {
@@ -141,9 +154,9 @@ export function useLiveVisitors() {
     selectedVisitor,
     visitorDetails,
     isLoadingDetails,
-    hasVisitors,
     fetchOnline,
     loadVisitorDetails,
+    reloadSelectedVisitor,
     closeVisitorPanel,
     updateVisitorInList,
   };

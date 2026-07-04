@@ -10,12 +10,15 @@ module DigichatTracker
       end
     end
 
-    def self.instance
-      @instance ||= new
-    end
-
     def self.for_account(account)
       new(account: account)
+    end
+
+    def self.embed_snippet(public_widget_key)
+      base_url = ENV.fetch('DIGICHAT_TRACKER_BASE_URL', nil)&.chomp('/')
+      return nil if base_url.blank? || public_widget_key.blank?
+
+      "<script async src=\"#{base_url}/widget.js?key=#{ERB::Util.url_encode(public_widget_key)}\"></script>"
     end
 
     def initialize(account: nil)
@@ -75,6 +78,13 @@ module DigichatTracker
       )
     end
 
+    def send_to_chatwoot(visitor_id, site_id:)
+      post(
+        '/api/chatwoot/send-visitor',
+        body: { site_id: resolved_site_id(site_id), visitor_id: visitor_id }
+      )
+    end
+
     private
 
     def base_url
@@ -115,6 +125,21 @@ module DigichatTracker
 
     def patch(path, body: {})
       response = HTTParty.patch(
+        "#{base_url}#{path}",
+        headers: {
+          'Authorization' => "Bearer #{api_key}",
+          'Accept' => 'application/json',
+          'Content-Type' => 'application/json'
+        },
+        body: body.to_json,
+        timeout: 15
+      )
+
+      parse_response(response)
+    end
+
+    def post(path, body: {})
+      response = HTTParty.post(
         "#{base_url}#{path}",
         headers: {
           'Authorization' => "Bearer #{api_key}",

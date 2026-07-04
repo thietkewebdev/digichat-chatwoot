@@ -56,6 +56,10 @@ class Api::V1::Accounts::LiveVisitorsController < Api::V1::Accounts::BaseControl
     )
   end
 
+  def send_to_chatwoot
+    render json: tracker_client.send_to_chatwoot(params[:id], site_id: site_id_param)
+  end
+
   private
 
   def authorize_live_visitors

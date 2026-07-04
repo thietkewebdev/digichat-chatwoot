@@ -24,13 +24,14 @@ const props = defineProps({
   },
 });
 
-const emit = defineEmits(['close', 'updated']);
+const emit = defineEmits(['close', 'updated', 'refresh']);
 
 const { t } = useI18n();
 const router = useRouter();
 const { accountId } = useAccount();
 
 const isSaving = ref(false);
+const isSending = ref(false);
 const notesDraft = ref('');
 
 watch(
@@ -190,6 +191,21 @@ const openContact = () => {
     },
   });
   emit('close');
+};
+
+const sendToChatwoot = async () => {
+  if (!props.visitor || isSending.value) return;
+
+  isSending.value = true;
+  try {
+    await LiveVisitorsAPI.sendToChatwoot(props.visitor.visitor_id, siteParams());
+    useAlert(t('LIVE_VISITORS.PANEL.SENT_TO_CHATWOOT'));
+    emit('refresh');
+  } catch (error) {
+    useAlert(error?.response?.data?.error || t('LIVE_VISITORS.PANEL.ACTION_ERROR'));
+  } finally {
+    isSending.value = false;
+  }
 };
 </script>
 
@@ -387,9 +403,16 @@ const openContact = () => {
         <span class="i-lucide-user size-4" />
         {{ t('LIVE_VISITORS.PANEL.OPEN_CONTACT') }}
       </button>
-      <p v-else class="text-xs text-center text-n-slate-11">
-        {{ t('LIVE_VISITORS.PANEL.NO_CHATWOOT_LINK') }}
-      </p>
+      <button
+        v-else
+        type="button"
+        class="inline-flex gap-2 justify-center items-center px-4 w-full h-10 text-sm font-medium text-white rounded-lg bg-n-brand hover:brightness-110 disabled:opacity-60"
+        :disabled="isSending"
+        @click="sendToChatwoot"
+      >
+        <span class="i-lucide-user-plus size-4" />
+        {{ isSending ? t('LIVE_VISITORS.PANEL.SENDING') : t('LIVE_VISITORS.PANEL.SEND_TO_CHATWOOT') }}
+      </button>
     </div>
   </div>
 </template>

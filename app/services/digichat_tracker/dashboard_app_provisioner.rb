@@ -16,7 +16,7 @@ module DigichatTracker
       def ensure_all!
         return unless chatwoot_app_url.present?
 
-        Account.find_each do |account|
+        Account.where(id: AccountDigichatConfig.select(:account_id)).find_each do |account|
           ensure_for_account!(account)
         end
       end

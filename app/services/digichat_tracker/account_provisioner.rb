@@ -17,7 +17,7 @@ module DigichatTracker
         config = @account.digichat_config
         return Result.new(
           config: config,
-          embed_snippet: build_embed_snippet(config.public_widget_key)
+          embed_snippet: Client.embed_snippet(config.public_widget_key)
         )
       end
 
@@ -38,9 +38,11 @@ module DigichatTracker
         )
       end
 
+      DashboardAppProvisioner.ensure_for_account!(@account)
+
       Result.new(
         config: @account.digichat_config,
-        embed_snippet: tracker_site['embed_snippet'] || build_embed_snippet(@account.digichat_config.public_widget_key)
+        embed_snippet: tracker_site['embed_snippet'] || Client.embed_snippet(@account.digichat_config.public_widget_key)
       )
     end
 
@@ -101,13 +103,6 @@ module DigichatTracker
       end
 
       body.fetch('site')
-    end
-
-    def build_embed_snippet(public_widget_key)
-      base_url = ENV.fetch('DIGICHAT_TRACKER_BASE_URL', nil)&.chomp('/')
-      return nil if base_url.blank? || public_widget_key.blank?
-
-      "<script async src=\"#{base_url}/widget.js?key=#{ERB::Util.url_encode(public_widget_key)}\"></script>"
     end
   end
 end

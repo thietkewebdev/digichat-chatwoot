@@ -24,6 +24,7 @@ const {
   isLoadingDetails,
   fetchOnline,
   loadVisitorDetails,
+  reloadSelectedVisitor,
   closeVisitorPanel,
   updateVisitorInList,
 } = useLiveVisitors();
@@ -50,9 +51,22 @@ const handleRefresh = () => {
         class="flex flex-col gap-3 px-6 py-4 border-b border-n-weak sm:flex-row sm:items-center sm:justify-between"
       >
         <div>
-          <h1 class="text-xl font-semibold text-n-slate-12">
-            {{ t('LIVE_VISITORS.TITLE') }}
-          </h1>
+          <div class="flex gap-2 items-center">
+            <h1 class="text-xl font-semibold text-n-slate-12">
+              {{ t('LIVE_VISITORS.TITLE') }}
+            </h1>
+            <span
+              class="inline-flex gap-1.5 items-center px-2 py-0.5 text-xs font-medium rounded-full bg-n-teal-3 text-n-teal-11"
+            >
+              <span class="relative flex size-2">
+                <span
+                  class="inline-flex absolute w-full h-full rounded-full opacity-75 animate-ping bg-n-teal-9"
+                />
+                <span class="inline-flex relative rounded-full size-2 bg-n-teal-9" />
+              </span>
+              {{ t('LIVE_VISITORS.LIVE') }}
+            </span>
+          </div>
           <p class="text-sm text-n-slate-11 mt-1">
             {{ t('LIVE_VISITORS.DESCRIPTION') }}
           </p>
@@ -130,6 +144,7 @@ const handleRefresh = () => {
       :is-loading="isLoadingDetails"
       @close="closeVisitorPanel"
       @updated="updateVisitorInList"
+      @refresh="reloadSelectedVisitor"
     />
   </div>
 </template>

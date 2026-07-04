@@ -957,6 +957,7 @@
   "LIVE_VISITORS": {
     "TITLE": "Live Visitors",
     "DESCRIPTION": "Theo dõi khách đang truy cập website theo thời gian thực.",
+    "LIVE": "Live",
     "REFRESH": "Làm mới",
     "RETRY": "Thử lại",
     "SEARCH_PLACEHOLDER": "Tìm visitor, trang, nguồn...",
@@ -989,6 +990,9 @@
       "OPEN_CONVERSATION": "Mở hội thoại",
       "OPEN_CONTACT": "Mở liên hệ",
       "NO_CHATWOOT_LINK": "Visitor chưa liên kết Chatwoot.",
+      "SEND_TO_CHATWOOT": "Đưa khách vào Chatwoot",
+      "SENDING": "Đang gửi…",
+      "SENT_TO_CHATWOOT": "Đã tạo liên hệ trong Chatwoot.",
       "FAVORITE": "Đánh dấu yêu thích",
       "FAVORITE_SAVED": "Đã cập nhật yêu thích.",
       "TAGS": "Tags",

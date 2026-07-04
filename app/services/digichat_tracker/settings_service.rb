@@ -27,7 +27,7 @@ module DigichatTracker
         provisioned: true,
         tracker_site_id: config.tracker_site_id,
         public_widget_key: config.public_widget_key,
-        embed_snippet: site&.dig('embed_snippet') || build_embed_snippet(config.public_widget_key),
+        embed_snippet: site&.dig('embed_snippet') || Client.embed_snippet(config.public_widget_key),
         allowed_domains: site&.dig('allowed_domains') || [],
         widget_config: site&.dig('widget_config') || {},
         chatwoot_inbox_id: config.chatwoot_inbox_id,
@@ -51,7 +51,7 @@ module DigichatTracker
         provisioned: true,
         tracker_site_id: config.tracker_site_id,
         public_widget_key: config.public_widget_key,
-        embed_snippet: site['embed_snippet'] || build_embed_snippet(config.public_widget_key),
+        embed_snippet: site['embed_snippet'] || Client.embed_snippet(config.public_widget_key),
         allowed_domains: site['allowed_domains'] || [],
         widget_config: site['widget_config'] || {},
         onboarding: site.dig('onboarding')
@@ -96,13 +96,6 @@ module DigichatTracker
       end
 
       parsed
-    end
-
-    def build_embed_snippet(public_widget_key)
-      base_url = ENV.fetch('DIGICHAT_TRACKER_BASE_URL', nil)&.chomp('/')
-      return nil if base_url.blank? || public_widget_key.blank?
-
-      "<script async src=\"#{base_url}/widget.js?key=#{ERB::Util.url_encode(public_widget_key)}\"></script>"
     end
   end
 end
