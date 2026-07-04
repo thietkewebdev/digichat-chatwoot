@@ -42,4 +42,8 @@ class LiveVisitorPolicy < ApplicationPolicy
   def send_to_chatwoot?
     true
   end
+
+  def realtime_token?
+    true
+  end
 end

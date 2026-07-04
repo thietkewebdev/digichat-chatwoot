@@ -14,6 +14,10 @@ class LiveVisitorsAPI extends ApiClient {
     return axios.get(`${this.url}/stats`);
   }
 
+  getRealtimeToken() {
+    return axios.get(`${this.url}/realtime_token`);
+  }
+
   getVisitor(visitorId, params = {}) {
     return axios.get(`${this.url}/${visitorId}`, { params });
   }

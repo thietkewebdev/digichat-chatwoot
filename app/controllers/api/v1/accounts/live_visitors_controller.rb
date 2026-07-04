@@ -12,6 +12,11 @@ class Api::V1::Accounts::LiveVisitorsController < Api::V1::Accounts::BaseControl
     render json: tracker_client.today_stats
   end
 
+  def realtime_token
+    result = tracker_client.realtime_token(site_id: site_id_param)
+    render json: result.merge('url' => tracker_base_url)
+  end
+
   def show
     render json: tracker_client.visitor_profile(params[:id], site_id: site_id_param)
   end
@@ -74,6 +79,10 @@ class Api::V1::Accounts::LiveVisitorsController < Api::V1::Accounts::BaseControl
 
   def tracker_client
     DigichatTracker::Client.for_account(Current.account)
+  end
+
+  def tracker_base_url
+    ENV.fetch('DIGICHAT_TRACKER_BASE_URL', nil)&.chomp('/')
   end
 
   def list_params

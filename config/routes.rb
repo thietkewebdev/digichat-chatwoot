@@ -134,6 +134,7 @@ Rails.application.routes.draw do
           resources :live_visitors, only: [:index, :show] do
             collection do
               get :stats
+              get :realtime_token
             end
             member do
               get :journey

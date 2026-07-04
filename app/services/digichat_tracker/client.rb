@@ -85,6 +85,10 @@ module DigichatTracker
       )
     end
 
+    def realtime_token(site_id: nil)
+      post('/api/admin/socket-token', body: { site_id: resolved_site_id(site_id) })
+    end
+
     private
 
     def base_url
